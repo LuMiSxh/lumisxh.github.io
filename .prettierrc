@@ -1,5 +1,5 @@
 {
-	"plugins": ["prettier-plugin-svelte"],
+	"plugins": ["prettier-plugin-svelte", "prettier-plugin-astro"],
 	"singleQuote": true,
 	"tabWidth": 4,
 	"trailingComma": "none",

@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-canvas: #0f0d0c;
+	--color-surface: #171412;
+	--color-line: #2a2420;
+	--color-ink: #f4efe9;
+	--color-muted: #b3a79d;
+	--color-faint: #8f8379;
+	--color-accent: #f2b01e;
+	--color-accent-ink: #221600;
+
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial,
+		sans-serif;
+	--font-mono:
+		ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+
+	--radius-row: 0.75rem;
+	--radius-panel: 1rem;
+	--ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+	html {
+		background: var(--color-canvas);
+		color-scheme: dark;
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+		background: var(--color-canvas);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background: var(--color-accent);
+		color: var(--color-accent-ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+
+	img {
+		display: block;
+		max-width: 100%;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	button {
+		font: inherit;
+	}
+
+	.skip-link {
+		position: fixed;
+		top: -100%;
+		left: 1rem;
+		z-index: 100;
+		border-radius: 0.5rem;
+		background: var(--color-accent);
+		color: var(--color-accent-ink);
+		padding: 0.5rem 0.75rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	.skip-link:focus {
+		top: 1rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@layer components {
+	.wrap {
+		width: 100%;
+		max-width: 75rem;
+		margin-inline: auto;
+		padding-inline: 1.5rem;
+	}
+
+	@media (min-width: 768px) {
+		.wrap {
+			padding-inline: 2rem;
+		}
+	}
+
+	.window {
+		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-panel);
+		background: var(--color-surface);
+		box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+	}
+
+	.tnum {
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.hero-rise {
+	animation: rise 0.62s var(--ease-smooth) both;
+}
+
+.hero-rise-delayed {
+	animation-delay: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-rise {
+		animation: none;
+	}
+}

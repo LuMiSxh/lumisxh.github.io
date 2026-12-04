@@ -1,4 +1,4 @@
-.svelte-kit
-build
+.astro
+dist
 node_modules
 pnpm-lock.yaml
