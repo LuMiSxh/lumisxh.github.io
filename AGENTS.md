@@ -48,7 +48,8 @@ Use pnpm. Node 24.14 or later. The GitHub Actions workflow runs the same checks.
 
 ## Design rules
 
-- Warm near-black ramp, amber accent, system fonts, one-pixel hairlines.
+- Deep near-black ramp, warm text and amber accent, system fonts, one-pixel
+  hairlines.
 - No glass, gradients, glows, emoji, or card grids for their own sake.
 - Real product screenshots and real source excerpts are the main visual. Keep
   images 1200px wide WebP, with explicit dimensions and meaningful alt text.

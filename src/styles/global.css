@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 
 @theme {
-	--color-canvas: #0f0d0c;
-	--color-surface: #171412;
-	--color-line: #2a2420;
+	--color-canvas: #080808;
+	--color-surface: #111111;
+	--color-line: #262626;
 	--color-ink: #f4efe9;
 	--color-muted: #b3a79d;
 	--color-faint: #8f8379;
@@ -30,11 +30,17 @@
 
 	body {
 		margin: 0;
-		background: var(--color-canvas);
+		background-color: var(--color-canvas);
+		background-color: color-mix(
+			in srgb,
+			var(--scene-accent, var(--color-canvas)) 7%,
+			var(--color-canvas)
+		);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
+		transition: background-color 700ms var(--ease-smooth);
 	}
 
 	::selection {
@@ -113,6 +119,38 @@
 		border-radius: var(--radius-panel);
 		background: var(--color-surface);
 		box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+	}
+
+	.project-window {
+		border-color: color-mix(
+			in srgb,
+			var(--project-accent) 22%,
+			var(--color-line)
+		);
+	}
+
+	.project-rule {
+		background-color: color-mix(
+			in srgb,
+			var(--project-accent) 55%,
+			var(--color-line)
+		);
+	}
+
+	.project-index {
+		color: color-mix(
+			in srgb,
+			var(--project-accent) 65%,
+			var(--color-faint)
+		);
+	}
+
+	.project-why {
+		border-color: color-mix(
+			in srgb,
+			var(--project-accent) 45%,
+			var(--color-line)
+		);
 	}
 
 	.tnum {
