@@ -25,7 +25,7 @@
 				height={project.image.height}
 				loading="lazy"
 				decoding="async"
-				class="aspect-[16/10] w-full object-cover object-left-top"
+				class="h-auto w-full"
 			/>
 		</div>
 		<figcaption
