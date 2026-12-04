@@ -16,6 +16,7 @@ interface ProjectBase {
 
 export interface FeaturedProject extends ProjectBase {
 	readonly kind: 'featured';
+	readonly accent: string;
 	readonly image: {
 		readonly src: string;
 		readonly alt: string;
@@ -42,6 +43,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
 		kind: 'featured',
 		id: 'arknights-client',
 		name: 'Arknights Client',
+		accent: '#9cc7d9',
 		summary: 'A native macOS launcher for the global PC client.',
 		detail: 'Runs the official Windows build through a pinned Wine and DXMT runtime, so the game stays on Apple silicon without a VM. Free and unofficial.',
 		story: 'I like playing the game on iPad, but I thought a mouse would be better. I would have used PlayCover if the native PC client had not launched two weeks earlier. If I were not such a cheapskate, I would have just bought CrossOver. I changed my mind and built the launcher instead.',
@@ -70,6 +72,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
 		kind: 'featured',
 		id: 'thasia',
 		name: 'Thasia',
+		accent: '#e0b15a',
 		summary:
 			'A local-first manga converter that turns folders of images into clean CBZ or EPUB files.',
 		detail: 'Rust handles the processing; Tauri keeps the UI native. It handles volume sizing, partitioning and image conversion. A full Rust UI overhaul is planned, with no date yet.',
@@ -98,6 +101,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
 		kind: 'featured',
 		id: 'protogrid',
 		name: 'Protogrid',
+		accent: '#b9c46f',
 		summary:
 			'A native factory designer for Arknights: Endfield with a tick-level simulator and live co-design over MCP.',
 		detail: 'Built in Rust on Rune. Lay out facilities, belts and pipes, then simulate the factory tick by tick. An agent can edit the same session over MCP.',

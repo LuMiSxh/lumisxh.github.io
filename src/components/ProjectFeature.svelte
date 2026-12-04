@@ -11,9 +11,13 @@
 	let number = $derived(String(index).padStart(2, '0'));
 </script>
 
-<article class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+<article
+	class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12"
+	data-project-accent={project.accent}
+	style={`--project-accent: ${project.accent}`}
+>
 	<figure class={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-		<div class="window">
+		<div class="window project-window">
 			<img
 				src={project.image.src}
 				alt={project.image.alt}
@@ -27,7 +31,9 @@
 		<figcaption
 			class="mt-3 flex items-start gap-2 text-xs leading-5 text-faint"
 		>
-			<span class="mt-[7px] h-px w-4 shrink-0 bg-line" aria-hidden="true"
+			<span
+				class="project-rule mt-[7px] h-px w-4 shrink-0"
+				aria-hidden="true"
 			></span>
 			<span>{project.image.caption}</span>
 		</figcaption>
@@ -35,7 +41,7 @@
 
 	<div class={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
 		<div class="flex items-baseline gap-3 font-mono text-xs text-faint">
-			<span class="tnum">{number}</span>
+			<span class="tnum project-index">{number}</span>
 			<span class="h-px w-6 bg-line" aria-hidden="true"></span>
 			<span>{project.status}</span>
 		</div>
@@ -51,7 +57,7 @@
 		{/if}
 
 		{#if project.story}
-			<div class="mt-5 border-l border-line pl-4">
+			<div class="project-why mt-5 border-l pl-4">
 				<p class="font-mono text-[11px] leading-5 text-faint">Why</p>
 				<p class="mt-1 text-sm leading-6 text-muted">{project.story}</p>
 			</div>
@@ -67,11 +73,11 @@
 					href={link.href}
 					target="_blank"
 					rel="noreferrer"
-					class="group inline-flex items-center gap-1.5 text-sm text-ink transition-colors duration-150 hover:text-accent"
+					class="group inline-flex items-center gap-1.5 text-sm text-ink transition-colors duration-150 hover:text-[var(--project-accent)]"
 				>
 					{link.label}
 					<span
-						class="text-faint transition-colors duration-150 group-hover:text-accent"
+						class="text-faint transition-colors duration-150 group-hover:text-[var(--project-accent)]"
 						aria-hidden="true"
 					>
 						↗
