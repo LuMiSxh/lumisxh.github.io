@@ -1,8 +1,23 @@
-.svelte-kit
-build
-node_modules
-.DS_Store
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# environment
 .env
 .env.*
 !.env.example
-vite.config.ts.timestamp-*
+
+# macOS
+.DS_Store
+
+# editors
+.idea/

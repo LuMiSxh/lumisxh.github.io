@@ -1,40 +1,32 @@
-<div align="center">
-
 # lumisxh.github.io
 
-**Landing page of LuMiSxh.**
+The personal website of LuMiSxh, built with Astro and Svelte and deployed to
+GitHub Pages. Live at [lumisxh.github.io](https://lumisxh.github.io/).
 
-A static page that shows the LuMiSxh logo. Built with SvelteKit and deployed to GitHub Pages.
+## Requirements
 
-[![MPL-2.0 license](https://img.shields.io/badge/license-MPL--2.0-477acc?style=flat-square&labelColor=23252a)](LICENSE)
+- Node.js 24.14.0 or later
+- [pnpm](https://pnpm.io/) 12.10.1
 
-**[Website](https://lumisxh.github.io/)**
+## Commands
 
-</div>
-
-## Development
-
-You need Node.js 24.14 or later and [pnpm](https://pnpm.io/).
-
-```sh
-git clone https://github.com/LuMiSxh/lumisxh.github.io.git
-cd lumisxh.github.io
-pnpm install
-pnpm dev
-```
-
-| Command             | Purpose                            |
-| ------------------- | ---------------------------------- |
-| `pnpm check`        | Check types and Svelte diagnostics |
-| `pnpm format:check` | Check formatting                   |
-| `pnpm build`        | Write the static site to `build/`  |
+| Command             | Purpose                              |
+| ------------------- | ------------------------------------ |
+| `pnpm dev`          | Start the development server         |
+| `pnpm build`        | Write the static site to `dist/`     |
+| `pnpm preview`      | Preview the production build locally |
+| `pnpm check`        | Check Astro, TypeScript and Svelte   |
+| `pnpm format`       | Format the repository with Prettier  |
+| `pnpm format:check` | Check formatting without writing     |
 
 ## Deploy
 
-A push to `main` runs [`pages.yml`](.github/workflows/pages.yml). The workflow builds the site and deploys it to GitHub Pages. A pull request runs the same checks and build without a deploy.
+A push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml),
+which validates, builds and deploys the site to GitHub Pages. Pull requests run
+the same checks and build without deploying.
 
 ## License
 
-lumisxh.github.io is licensed under the [Mozilla Public License 2.0](LICENSE).
+Released under the [Mozilla Public License 2.0](LICENSE).
 
 Copyright © 2026 LuMiSxh.
