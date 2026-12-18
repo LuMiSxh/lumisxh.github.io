@@ -7,6 +7,10 @@
 	} from '../data/projects';
 	import ProjectFeature from './ProjectFeature.svelte';
 	import ProjectRow from './ProjectRow.svelte';
+
+	const compactStart = featuredProjects.length + 1;
+	const compactEnd = featuredProjects.length + compactProjects.length;
+	const formatIndex = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <section
@@ -28,13 +32,12 @@
 			<p
 				class="max-w-2xl text-base leading-7 text-muted lg:col-span-7 lg:col-start-6"
 			>
-				Desktop tools, mostly. Public releases, experiments and earlier
-				versions.
+				Public releases, tools and supporting runtimes.
 			</p>
 		</div>
 
 		<div class="mt-16 flex flex-col gap-24 lg:gap-32">
-			{#each featuredProjects as project, index}
+			{#each featuredProjects as project, index (project.id)}
 				<ProjectFeature
 					{project}
 					index={index + 1}
@@ -48,12 +51,14 @@
 				<h3 class="text-xl font-medium tracking-[-0.02em] text-ink">
 					More projects
 				</h3>
-				<span class="font-mono text-xs text-faint">04–05</span>
+				<span class="tnum font-mono text-xs text-faint">
+					{formatIndex(compactStart)}–{formatIndex(compactEnd)}
+				</span>
 			</div>
 
 			<div class="mt-4 grid gap-1">
-				{#each compactProjects as project, index}
-					<ProjectRow {project} index={index + 4} />
+				{#each compactProjects as project, index (project.id)}
+					<ProjectRow {project} index={compactStart + index} />
 				{/each}
 			</div>
 		</div>
@@ -65,14 +70,14 @@
 						Other projects
 					</h3>
 					<p class="mt-2 max-w-sm text-sm leading-6 text-faint">
-						Runtime and private work.
+						Supporting runtime.
 					</p>
 				</div>
 
 				<ul
 					class="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6"
 				>
-					{#each otherProjects as project}
+					{#each otherProjects as project (project.href)}
 						<li>
 							<a
 								href={project.href}

@@ -96,35 +96,6 @@ export const featuredProjects: readonly FeaturedProject[] = [
 			width: 1200,
 			height: 787
 		}
-	},
-	{
-		kind: 'featured',
-		id: 'protogrid',
-		name: 'Protogrid',
-		accent: '#b9c46f',
-		summary:
-			'A native factory designer for Arknights: Endfield with a tick-level simulator and live co-design over MCP.',
-		detail: 'Built in Rust on Rune. Lay out facilities, belts and pipes, then simulate the factory tick by tick. An agent can edit the same session over MCP.',
-		story: 'Protogrid started as an earlier attempt to auto-build factories that never matched hand-built layouts. I saw gameheads.gg, did not like its controls, and reused the rules and parts I already had.',
-		stack: ['macOS', 'Windows', 'Linux', 'Rust', 'Rune'],
-		status: 'Early build',
-		links: [
-			{
-				label: 'Releases',
-				href: 'https://github.com/LuMiSxh/protogrid/releases/latest'
-			},
-			{
-				label: 'Source',
-				href: 'https://github.com/LuMiSxh/protogrid'
-			}
-		],
-		image: {
-			src: '/work/protogrid.webp',
-			alt: 'Protogrid factory canvas, with a production planner on the left and a simulated layout on the grid.',
-			caption: 'Protogrid factory canvas.',
-			width: 1200,
-			height: 777
-		}
 	}
 ];
 
@@ -166,10 +137,5 @@ export const otherProjects: readonly OtherProject[] = [
 		name: 'Arknights Runtime',
 		note: 'The reproducible, patch-gated WineCX and DXMT runtime behind the client.',
 		href: 'https://github.com/LuMiSxh/Arknights-MacOS-Runtime'
-	},
-	{
-		name: 'MochiMatch',
-		note: 'Private anime, manga and light novel recommendations with AniList and Qdrant.',
-		href: 'https://github.com/LuMiSxh/MochiMatch'
 	}
 ];
