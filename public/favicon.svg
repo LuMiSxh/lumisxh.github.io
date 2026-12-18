@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-	<rect width="64" height="64" rx="14" fill="#111111" />
+	<rect width="64" height="64" rx="14" fill="#1e2227" />
 	<path
-		d="M14 44V19L32 36L50 19V44"
+		d="M17 46V18L32 33L47 18V46"
 		fill="none"
-		stroke="#f2b01e"
-		stroke-width="7.5"
+		stroke="#61afef"
+		stroke-width="8"
 		stroke-linecap="round"
 		stroke-linejoin="round"
 	/>
