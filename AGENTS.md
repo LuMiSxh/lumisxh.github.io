@@ -16,22 +16,33 @@ Use pnpm. Node 24.14 or later. The GitHub Actions workflow runs the same checks.
 
 ## Structure
 
-- `src/pages/index.astro` — page composition and copy.
-- `src/components/*.svelte` — header, project index, feature, row, footer.
-- `src/data/projects.ts` — the only project list. Update links, statuses and
-  screenshots here.
-- `src/styles/global.css` — colour tokens, base styles, shared classes.
-- `src/layouts/BaseLayout.astro` — head, SEO, JSON-LD, header and footer.
+The home page is an interactive Zed-style editor backed by real static files.
+
+- `src/pages/index.astro` — mounts `ZedWorkspace` with `chrome={false}`.
+  `404.astro` keeps the standard header and footer.
+- `src/workspace/` — the visible worktree and the only project content:
+  `README.md`, `about.toml`, `contact.md`, and `projects/<slug>/README.md`
+  plus one real source excerpt per project at its repo-relative path. Each
+  excerpt starts with a `Source:` comment linking the public file.
+- `src/data/workspace.ts` — loads `src/workspace/` with `import.meta.glob`,
+  declares image entries (`IMAGE_ASSETS`), builds the tree, and holds the
+  Markdown parser and syntax tokenizer. No extra npm dependencies.
+- `src/components/zed/*.svelte` — editor shell: panels, tabs, editor, preview,
+  image viewer, terminal, status bar, quick open.
+- `src/components/SiteHeader.svelte`, `SiteFooter.svelte` — chrome for 404.
+- `src/styles/global.css` — `--color-zed-*` tokens, base styles, scrollbars.
+- `src/layouts/BaseLayout.astro` — head, SEO, JSON-LD, font preload, chrome.
 - `public/work/` — project screenshots. `public/brand/avatar.png` — avatar.
-  `public/og.webp` — social card.
+  `public/og.webp` — social card. `public/fonts/FiraCode-VF.woff2` — editor
+  font. `public/icons/zed/` — colored-zed-icons-theme SVGs.
 
 ## Content rules
 
 - Plain statements. No slogans or clever lines. Do not use "stays out of the
   way", "mind their own business", "in the workshop" or "mouse precision".
-- Hero is `I write everyday software and industrial systems.` The subhead is
-  `I'm LuMiSxh. I write Python and Rust, and build UIs in Svelte.` Do not turn
-  the subhead into a bare fragment list.
+- The tagline is `I write everyday software and industrial systems.` The
+  intro is `I'm LuMiSxh. I write Python and Rust, and build UIs in Svelte.` Do
+  not turn the intro into a bare fragment list.
 - Do not position the site as "desktop apps"; the current positioning is
   everyday software and industrial systems.
 - No invented claims, metrics, star counts or download counts.
@@ -47,13 +58,16 @@ Use pnpm. Node 24.14 or later. The GitHub Actions workflow runs the same checks.
 
 ## Design rules
 
-- Deep near-black ramp, warm text and amber accent, system fonts, one-pixel
-  hairlines.
-- No glass, gradients, glows, emoji, or card grids for their own sake.
-- Real product screenshots and real source excerpts are the main visual. Keep
-  images 1200px wide WebP, with explicit dimensions and meaningful alt text.
-- Keep focus states, reduced motion and the mobile menu working. The header is a
-  Svelte island and needs `client:load` in `BaseLayout.astro`.
+- Match Zed with One Dark Pro Vivid, colored-zed-icons-theme and Fira Code.
+  Use the `zed-*` colour tokens; no ad-hoc colours.
+- No gradients, glows, emoji, or decoration Zed does not have.
+- Real product screenshots and real source excerpts are the content. Keep
+  screenshots 1200px wide WebP, with explicit dimensions in `IMAGE_ASSETS` and
+  meaningful alt text.
+- Edits by visitors are in-memory only; `git status`/`git reset` in the
+  terminal reflect them.
+- Keep focus states, reduced motion, keyboard shortcuts and the mobile layout
+  working. 404's header is a Svelte island and needs `client:load`.
 
 ## Verification
 
