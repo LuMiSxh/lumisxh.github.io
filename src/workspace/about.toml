@@ -1,0 +1,26 @@
+[profile]
+name = "Luca M. S."
+handle = "LuMiSxh"
+location = "Germany"
+role = "Software developer"
+github = "https://github.com/LuMiSxh"
+
+[work]
+domain = "Industrial IoT"
+summary = "Python backends, machine systems, Svelte frontends, and Rust/Tauri apps."
+
+[personal]
+focus = ["architecture", "performance", "local execution"]
+written_by_hand = ["Python", "Rust"]
+with_agents = ["C", "Swift", "frontend work"]
+
+[stack]
+primary = ["Python", "Rust", "TypeScript", "Svelte", "Tauri"]
+also = ["Wine/DXMT", "Docker"]
+
+[avoid]
+items = [
+    "Cloud-only software",
+    "Bloated applications (like Electron)",
+    "Marketing speech",
+]

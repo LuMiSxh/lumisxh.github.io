@@ -21,3 +21,6 @@ pnpm-debug.log*
 
 # editors
 .idea/
+
+# local scratch
+.scratch/
