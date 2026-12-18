@@ -38,7 +38,6 @@ Use pnpm. Node 24.14 or later. The GitHub Actions workflow runs the same checks.
 - Keep statuses accurate:
     - Arknights Client: actively maintained.
     - Thasia: done for now; Rust UI overhaul planned, no date.
-    - Protogrid: early build.
     - Kaigai: experimental.
     - typos: stable.
 - Do not mention Anasthasia, Capsa, Hakoniwa, Palaxy or AeFo.
