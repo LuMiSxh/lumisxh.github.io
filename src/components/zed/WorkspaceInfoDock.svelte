@@ -30,6 +30,7 @@
 			path: 'projects/arknights-client/README.md'
 		},
 		{ label: 'Thasia README', path: 'projects/thasia/README.md' },
+		{ label: 'Kaigai README', path: 'projects/kaigai/README.md' },
 		{ label: 'about.toml', path: 'about.toml' },
 		{ label: 'contact.md', path: 'contact.md' }
 	] as const;

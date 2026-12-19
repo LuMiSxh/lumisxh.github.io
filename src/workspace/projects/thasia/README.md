@@ -2,15 +2,15 @@
 
 A local-first manga converter that turns folders of images into clean CBZ or EPUB files.
 
-- **Status:** Done for now (Rust UI overhaul planned, no date yet)
-- **Stack:** macOS · Windows · Linux · Rust · Tauri
+- **Status:** Done for now
+- **Stack:** macOS · Windows · Linux · Rust · GPUI
 - **Links:** [Releases](https://github.com/LuMiSxh/Thasia/releases/latest) · [Source](https://github.com/LuMiSxh/Thasia)
 
 ![The Thasia landing screen, with the app title, conversion actions, and character artwork.](/work/thasia.webp)
 
 ## Overview
 
-Rust handles the processing; Tauri keeps the UI native. It handles volume sizing, partitioning and image conversion. A full Rust UI overhaul is planned, with no date yet.
+Rust handles the processing and the native GPUI interface. It handles volume sizing, partitioning and image conversion.
 
 ## Why
 
