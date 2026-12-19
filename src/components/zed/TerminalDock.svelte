@@ -84,7 +84,7 @@
 					'Role       Software developer (Germany)',
 					'Focus      Everyday software & industrial systems',
 					'Languages  Python, Rust, TypeScript, Svelte',
-					'Also       Tauri, Wine/DXMT, Docker',
+					'Also       GPUI, Wine/DXMT, Docker',
 					'Editor     zed (One Dark Pro Vivid)'
 				];
 				swatches = true;
