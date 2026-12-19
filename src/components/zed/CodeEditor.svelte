@@ -46,11 +46,25 @@
 	let currentLines = $derived(value.split('\n'));
 	let lineDiffs = $derived(computeLineDiffs(originalLines, currentLines));
 
+	interface SelectionRect {
+		readonly line: number;
+		readonly start: number;
+		readonly end: number;
+	}
+
+	let textareaEl = $state<HTMLTextAreaElement | null>(null);
+	let caretFocused = $state(false);
+	let caretHasSelection = $state(false);
+	let caretLine = $state(0);
+	let caretColumn = $state(0);
+	let selectionRects = $state<SelectionRect[]>([]);
+
 	let tokenizedLines = $derived(
 		currentLines.map((line, i) => ({
 			number: i + 1,
 			indent: Math.floor((line.length - line.trimStart().length) / 4),
 			diff: lineDiffs[i] ?? null,
+			isEmpty: line.length === 0,
 			tokens: tokenizeLine(line, language)
 		}))
 	);
@@ -61,10 +75,74 @@
 		onSelectLine(line);
 	}
 
+	function columnAt(line: string, index: number): number {
+		let column = 0;
+		for (let i = 0; i < index && i < line.length; i += 1) {
+			column += line[i] === '\t' ? 4 - (column % 4) : 1;
+		}
+		return column;
+	}
+
+	function selectionRectsFor(
+		text: string,
+		start: number,
+		end: number
+	): SelectionRect[] {
+		if (end <= start) return [];
+		const rects: SelectionRect[] = [];
+		const lines = text.split('\n');
+		let offset = 0;
+		for (let i = 0; i < lines.length && offset < end; i += 1) {
+			const line = lines[i] ?? '';
+			const lineStart = offset;
+			const lineEnd = offset + line.length;
+			const from = Math.max(start, lineStart);
+			const to = Math.min(end, lineEnd);
+			if (to > from) {
+				const startColumn = columnAt(line, from - lineStart);
+				const endColumn = columnAt(line, to - lineStart);
+				if (endColumn > startColumn) {
+					rects.push({
+						line: i,
+						start: startColumn,
+						end: endColumn
+					});
+				}
+			}
+			offset = lineEnd + 1;
+		}
+		return rects;
+	}
+
+	function updateCaret(target: HTMLTextAreaElement) {
+		const isFocused = document.activeElement === target;
+		caretFocused = isFocused;
+		caretHasSelection = target.selectionStart !== target.selectionEnd;
+		selectionRects = caretHasSelection
+			? selectionRectsFor(
+					target.value,
+					target.selectionStart,
+					target.selectionEnd
+				)
+			: [];
+		if (!isFocused || caretHasSelection) return;
+
+		const before = target.value.slice(0, target.selectionStart);
+		const lineStart = before.lastIndexOf('\n') + 1;
+		const lineText = before.slice(lineStart);
+		caretLine = before.split('\n').length - 1;
+		caretColumn = columnAt(lineText, lineText.length);
+	}
+
+	function selectCaret(target: HTMLTextAreaElement) {
+		syncCursorLine(target);
+		updateCaret(target);
+	}
+
 	function onTextareaInput(event: Event) {
 		const target = event.currentTarget as HTMLTextAreaElement;
 		onChange(target.value);
-		syncCursorLine(target);
+		selectCaret(target);
 	}
 
 	function onTextareaKeydown(event: KeyboardEvent) {
@@ -77,10 +155,19 @@
 			onChange(next);
 			queueMicrotask(() => {
 				target.selectionStart = target.selectionEnd = start + 4;
-				syncCursorLine(target);
+				selectCaret(target);
 			});
 		}
 	}
+
+	$effect(() => {
+		const onSelectionChange = () => {
+			if (textareaEl) updateCaret(textareaEl);
+		};
+		document.addEventListener('selectionchange', onSelectionChange);
+		return () =>
+			document.removeEventListener('selectionchange', onSelectionChange);
+	});
 
 	function onTokenLinkClick(event: MouseEvent, href: string) {
 		if (!event.metaKey && !event.ctrlKey) return;
@@ -129,7 +216,7 @@
 						{@const isCurrent = row.number === activeLine}
 						<div
 							class={[
-								'relative whitespace-pre',
+								'relative',
 								isCurrent ? 'bg-zed-active-line' : ''
 							]}
 						>
@@ -142,7 +229,7 @@
 									></span>
 								{/each}
 							{/if}
-							{#if row.tokens.length === 0}
+							{#if row.isEmpty}
 								&nbsp;
 							{:else}
 								{#each row.tokens as token, ti (`${row.number}-${ti}`)}
@@ -156,6 +243,7 @@
 												? `Open ${href}`
 												: undefined}
 											class={[
+												'whitespace-pre',
 												TOKEN_CLASS[token.kind],
 												modifierHeld
 													? 'cursor-pointer hover:text-zed-accent hover:underline hover:decoration-zed-accent hover:underline-offset-2'
@@ -165,7 +253,12 @@
 											{token.text}
 										</span>
 									{:else}
-										<span class={TOKEN_CLASS[token.kind]}>
+										<span
+											class={[
+												'whitespace-pre',
+												TOKEN_CLASS[token.kind]
+											]}
+										>
 											{token.text}
 										</span>
 									{/if}
@@ -175,21 +268,47 @@
 					{/each}
 				</div>
 
+				{#if caretFocused && selectionRects.length > 0}
+					<div
+						class="zed-editor-font pointer-events-none absolute inset-0"
+						aria-hidden="true"
+					>
+						{#each selectionRects as rect (`${rect.line}-${rect.start}-${rect.end}`)}
+							<div
+								class="absolute"
+								style={`left: ${rect.start}ch; top: ${rect.line * 21 + 2}px; width: ${rect.end - rect.start}ch; height: 18px; background-color: rgb(103 118 150 / 0.38);`}
+							></div>
+						{/each}
+					</div>
+				{/if}
+
 				<textarea
+					bind:this={textareaEl}
 					{value}
 					oninput={onTextareaInput}
 					onkeydown={onTextareaKeydown}
-					onclick={(e) => syncCursorLine(e.currentTarget)}
-					onkeyup={(e) => syncCursorLine(e.currentTarget)}
+					onclick={(e) => selectCaret(e.currentTarget)}
+					onkeyup={(e) => selectCaret(e.currentTarget)}
+					onfocus={(e) => updateCaret(e.currentTarget)}
+					onblur={(e) => updateCaret(e.currentTarget)}
+					onselect={(e) => updateCaret(e.currentTarget)}
 					aria-label={`Edit ${path}`}
 					spellcheck="false"
 					autocapitalize="off"
 					autocomplete="off"
 					wrap="off"
 					class={[
-						'zed-editor-font absolute inset-0 h-full w-full resize-none overflow-hidden bg-transparent pr-8 text-transparent caret-zed-cursor focus:outline-none',
+						'zed-editor-font zed-editor-input absolute inset-0 h-full w-full resize-none overflow-hidden bg-transparent pr-8 text-transparent caret-transparent focus:outline-none',
 						modifierHeld ? 'pointer-events-none' : 'cursor-text'
 					]}></textarea>
+
+				{#if caretFocused && !caretHasSelection}
+					<div
+						aria-hidden="true"
+						class="zed-editor-font caret-blink pointer-events-none absolute h-4 w-0.5 bg-zed-cursor"
+						style={`left: ${caretColumn}ch; top: ${caretLine * 21 + 2}px;`}
+					></div>
+				{/if}
 			</div>
 		</div>
 	</div>
