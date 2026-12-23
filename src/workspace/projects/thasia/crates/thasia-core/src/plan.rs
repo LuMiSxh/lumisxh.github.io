@@ -23,7 +23,7 @@ pub fn build_volume_name(naming: &VolumeNaming, vol_num: u32, total_volumes: usi
     if total_volumes <= 1 && naming.hide_single_volume {
         naming.name.to_string()
     } else {
-        format!("{}{}{}", naming.name, naming.separator, vol_num)
+        format!("{}{}{vol_num}", naming.name, naming.separator)
     }
 }
 

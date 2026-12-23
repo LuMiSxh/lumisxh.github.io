@@ -2,7 +2,7 @@
 
 A local-first manga converter that turns folders of images into clean CBZ or EPUB files.
 
-- **Status:** Done for now
+- **Status:** Maintained
 - **Stack:** macOS · Windows · Linux · Rust · GPUI
 - **Links:** [Releases](https://github.com/LuMiSxh/Thasia/releases/latest) · [Source](https://github.com/LuMiSxh/Thasia)
 

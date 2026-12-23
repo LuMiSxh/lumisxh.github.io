@@ -12,4 +12,4 @@ Captures livestream audio, detects speech with Silero VAD, transcribes with Whis
 
 ## Source sample
 
-- [src-tauri/src/events.rs](src-tauri/src/events.rs)
+- [crates/kaigai-core/src/events.rs](crates/kaigai-core/src/events.rs)
