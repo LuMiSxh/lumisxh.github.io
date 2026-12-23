@@ -48,7 +48,7 @@ The home page is an interactive Zed-style editor backed by real static files.
 - No invented claims, metrics, star counts or download counts.
 - Keep statuses accurate:
     - Arknights Client: actively maintained.
-    - Thasia: done for now; native Rust/GPUI rewrite complete.
+    - Thasia: maintained; native Rust/GPUI rewrite complete.
     - Kaigai: experimental; core project.
     - typos: stable.
 - Do not mention Anasthasia, Capsa, Hakoniwa, Palaxy or AeFo.

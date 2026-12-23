@@ -6,7 +6,7 @@ A native macOS launcher for the global PC client.
 - **Stack:** macOS · Swift · Wine · DXMT
 - **Links:** [Project site](https://lumisxh.github.io/Arknights-MacOS-Client/) · [Source](https://github.com/LuMiSxh/Arknights-MacOS-Client)
 
-![The Arknights Client launcher showing the game artwork, Ready status and Play button.](/work/arknights-client.webp)
+![The Arknights Client launcher showing artwork of Amiya and Perlica, Ready status and Play button.](/work/arknights-client.webp)
 
 ## Overview
 

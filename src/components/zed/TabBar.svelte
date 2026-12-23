@@ -67,91 +67,100 @@
 		const name = file?.name ?? tab.path;
 		return tab.mode === 'preview' ? `Preview ${name}` : name;
 	}
+
+	function revealTab(node: HTMLElement) {
+		node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+	}
+
+	// The strip has no scrollbar, so a plain mouse wheel has to scroll it.
+	function scrollTabs(event: WheelEvent & { currentTarget: HTMLElement }) {
+		if (event.deltaX === 0) event.currentTarget.scrollLeft += event.deltaY;
+	}
 </script>
 
 <div
 	class="flex h-8 shrink-0 items-stretch justify-between border-b border-zed-border bg-zed-panel select-none"
 >
-	<div class="flex min-w-0 flex-1 items-stretch overflow-x-auto">
-		<div
-			class="hidden shrink-0 items-center gap-0.5 border-r border-zed-border px-1 sm:flex"
+	<div
+		class="hidden shrink-0 items-center gap-0.5 border-r border-zed-border px-1 sm:flex"
+	>
+		<button
+			type="button"
+			onclick={onGoBack}
+			disabled={!canGoBack}
+			aria-label="Navigate back"
+			class="flex h-6 w-6 cursor-pointer items-center justify-center rounded text-xs text-zed-muted hover:bg-zed-selected disabled:cursor-default disabled:text-zed-gutter disabled:hover:bg-transparent"
 		>
-			<button
-				type="button"
-				onclick={onGoBack}
-				disabled={!canGoBack}
-				aria-label="Navigate back"
-				class="flex h-6 w-6 cursor-pointer items-center justify-center rounded text-xs text-zed-muted hover:bg-zed-selected disabled:cursor-default disabled:text-zed-gutter disabled:hover:bg-transparent"
-			>
-				←
-			</button>
-			<button
-				type="button"
-				onclick={onGoForward}
-				disabled={!canGoForward}
-				aria-label="Navigate forward"
-				class="flex h-6 w-6 cursor-pointer items-center justify-center rounded text-xs text-zed-muted hover:bg-zed-selected disabled:cursor-default disabled:text-zed-gutter disabled:hover:bg-transparent"
-			>
-				→
-			</button>
-		</div>
+			←
+		</button>
+		<button
+			type="button"
+			onclick={onGoForward}
+			disabled={!canGoForward}
+			aria-label="Navigate forward"
+			class="flex h-6 w-6 cursor-pointer items-center justify-center rounded text-xs text-zed-muted hover:bg-zed-selected disabled:cursor-default disabled:text-zed-gutter disabled:hover:bg-transparent"
+		>
+			→
+		</button>
+	</div>
 
-		<div
-			class="flex min-w-0 items-stretch"
-			role="tablist"
-			aria-label="Open files"
-		>
-			{#each tabs as tab (tab.id)}
-				{@const isActive = tab.id === activeTab?.id}
-				{@const file = workspaceFileMap.get(tab.path)}
-				{@const isModified = modifiedPaths.has(tab.path)}
-				<div
+	<div
+		class="scrollbar-none flex min-w-0 flex-1 items-stretch overflow-x-auto"
+		onwheel={scrollTabs}
+		role="tablist"
+		aria-label="Open files"
+	>
+		{#each tabs as tab (tab.id)}
+			{@const isActive = tab.id === activeTab?.id}
+			{@const file = workspaceFileMap.get(tab.path)}
+			{@const isModified = modifiedPaths.has(tab.path)}
+			<div
+				{@attach isActive && revealTab}
+				class={[
+					'group flex shrink-0 items-center border-r border-zed-border',
+					isActive
+						? 'bg-zed-bg text-zed-text-bright'
+						: 'bg-zed-panel text-zed-faint hover:bg-zed-hover hover:text-zed-text'
+				]}
+			>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={isActive}
+					onclick={() => onActivateTab(tab.id)}
 					class={[
-						'group flex shrink-0 items-center border-r border-zed-border',
-						isActive
-							? 'bg-zed-bg text-zed-text-bright'
-							: 'bg-zed-panel text-zed-faint hover:bg-zed-hover hover:text-zed-text'
+						'flex h-full cursor-pointer items-center gap-2 py-1 pr-1.5 pl-2.5 text-[12.5px]',
+						isModified ? 'text-zed-modified' : ''
 					]}
 				>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={isActive}
-						onclick={() => onActivateTab(tab.id)}
-						class={[
-							'flex h-full cursor-pointer items-center gap-2 py-1 pr-1.5 pl-2.5 text-[12.5px]',
-							isModified ? 'text-zed-modified' : ''
-						]}
-					>
-						{#if file}
-							<FileIcon
-								language={file.language}
-								preview={tab.mode === 'preview'}
-							/>
-						{/if}
-						<span class="whitespace-nowrap">{tabLabel(tab)}</span>
-						{#if file && ambiguousNames.has(file.name)}
-							<span class="whitespace-nowrap text-zed-faint">
-								{parentName(file)}
-							</span>
-						{/if}
-					</button>
-					<button
-						type="button"
-						onclick={() => onCloseTab(tab.id)}
-						aria-label={`Close ${tabLabel(tab)}`}
-						class={[
-							'mr-1.5 flex h-4 w-4 cursor-pointer items-center justify-center rounded text-xs text-zed-faint transition-opacity hover:bg-zed-selected hover:text-zed-text',
-							isActive
-								? 'opacity-70 hover:opacity-100'
-								: 'opacity-0 group-hover:opacity-100'
-						]}
-					>
-						×
-					</button>
-				</div>
-			{/each}
-		</div>
+					{#if file}
+						<FileIcon
+							language={file.language}
+							preview={tab.mode === 'preview'}
+						/>
+					{/if}
+					<span class="whitespace-nowrap">{tabLabel(tab)}</span>
+					{#if file && ambiguousNames.has(file.name)}
+						<span class="whitespace-nowrap text-zed-faint">
+							{parentName(file)}
+						</span>
+					{/if}
+				</button>
+				<button
+					type="button"
+					onclick={() => onCloseTab(tab.id)}
+					aria-label={`Close ${tabLabel(tab)}`}
+					class={[
+						'mr-1.5 flex h-4 w-4 cursor-pointer items-center justify-center rounded text-xs text-zed-faint transition-opacity hover:bg-zed-selected hover:text-zed-text',
+						isActive
+							? 'opacity-70 hover:opacity-100'
+							: 'opacity-0 group-hover:opacity-100'
+					]}
+				>
+					×
+				</button>
+			</div>
+		{/each}
 	</div>
 
 	<div

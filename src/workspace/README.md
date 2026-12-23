@@ -9,7 +9,7 @@ I'm LuMiSxh. I write Python and Rust, and build UIs in Svelte. Currently based i
 | Project              | Stack                             | Status              | File                                                                       |
 | -------------------- | --------------------------------- | ------------------- | -------------------------------------------------------------------------- |
 | **Arknights Client** | macOS, Swift, Wine, DXMT          | Actively maintained | [projects/arknights-client/README.md](projects/arknights-client/README.md) |
-| **Thasia**           | macOS, Windows, Linux, Rust, GPUI | Done for now        | [projects/thasia/README.md](projects/thasia/README.md)                     |
+| **Thasia**           | macOS, Windows, Linux, Rust, GPUI | Maintained          | [projects/thasia/README.md](projects/thasia/README.md)                     |
 | **Kaigai**           | macOS, Rust, Whisper              | Experimental        | [projects/kaigai/README.md](projects/kaigai/README.md)                     |
 
 ## Other projects

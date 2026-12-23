@@ -321,9 +321,9 @@ const IMAGE_ASSETS: readonly WorkspaceFile[] = [
 		lines: [],
 		imageSrc: '/work/arknights-client.webp',
 		imageAlt:
-			'The Arknights Client launcher showing the game artwork, Ready status and Play button.',
+			'The Arknights Client launcher showing artwork of Amiya and Perlica, Ready status and Play button.',
 		imageWidth: 1200,
-		imageHeight: 709
+		imageHeight: 665
 	},
 	{
 		path: 'projects/thasia/screenshot.webp',
@@ -336,7 +336,7 @@ const IMAGE_ASSETS: readonly WorkspaceFile[] = [
 		imageAlt:
 			'The Thasia landing screen, with the app title, conversion actions, and character artwork.',
 		imageWidth: 1200,
-		imageHeight: 787
+		imageHeight: 663
 	},
 	{
 		path: 'avatar.png',

@@ -388,7 +388,7 @@
 					class="flex h-7 shrink-0 items-center justify-between gap-3 border-b border-zed-border bg-zed-bg px-3.5 font-mono text-[11.5px] text-zed-faint"
 				>
 					<div
-						class="flex min-w-0 items-center gap-1.5 overflow-x-auto"
+						class="scrollbar-none flex min-w-0 items-center gap-1.5 overflow-x-auto"
 					>
 						{#each activeFile.segments as seg, idx (`${activeFile.path}-${idx}`)}
 							{#if idx > 0}
